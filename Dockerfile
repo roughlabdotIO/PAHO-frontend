@@ -33,6 +33,7 @@ ENV HOSTNAME=0.0.0.0
 # next build --output standalone genera una cartella .next/standalone autosufficiente
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
+# public/ potrebbe essere vuota ma deve esistere per Next.js standalone
 COPY --from=builder /app/public ./public
 
 EXPOSE 9002
